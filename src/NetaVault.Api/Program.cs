@@ -3,9 +3,10 @@ using NetaVault.Api.Services;
 using NetaVault.Api.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen();
 
 // App services
 builder.Services.AddSingleton<FileService>();
@@ -19,6 +20,11 @@ builder.Services.AddSingleton(new AesEncryption(
 
 var app = builder.Build();
 
-app.MapOpenApi();
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
 app.MapControllers();
 app.Run();
