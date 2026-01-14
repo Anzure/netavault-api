@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NetaVault.Api/NetaVault.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NetaVault.Api.Tests/NetaVault.Api.Tests.csproj" />
+  </Folder>
+</Solution>
